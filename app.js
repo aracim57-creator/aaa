@@ -1,5 +1,5 @@
 // API adresi: Dışarı (başka sunucu/alt klasör) taşındığında burayı ayarlayın.
-// Örnek: '' (mevcut sayfa ile aynı adres), '/' (site kökü), 'https://api.siteniz.com/'
+// Örnek: '' (mevcut sayfa ile aynı adres), '/' (site kökü), 'https://depoyazilim.vercel.app/'
 var API_BASE = '';
 function getApiUrl(path) {
     if (!path) return API_BASE;
