@@ -1,0 +1,936 @@
+/* Genel Stiller */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f8f9fa;
+    color: #495057;
+    line-height: 1.6;
+}
+
+/* Navbar Stilleri */
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    transform: translateY(-1px);
+}
+
+/* Card Stilleri */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    background-color: #fff;
+    border-bottom: 1px solid #e9ecef;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+}
+
+/* Dashboard Card Renkleri */
+.card.bg-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+}
+
+.card.bg-success {
+    background: linear-gradient(135deg, #28a745, #1e7e34) !important;
+}
+
+.card.bg-warning {
+    background: linear-gradient(135deg, #ffc107, #d39e00) !important;
+}
+
+.card.bg-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130) !important;
+}
+
+/* Stok İşlemleri tıklanabilir kartlar (Dashboard ile aynı görünüm) */
+.cursor-pointer {
+    cursor: pointer;
+}
+.operations-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.operations-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+.operations-card:active {
+    transform: translateY(0);
+}
+@media (hover: none) {
+    .operations-card:hover {
+        transform: none;
+    }
+    .operations-card:active {
+        opacity: 0.95;
+    }
+}
+
+/* Stok İşlemleri kartı yazıları – okunaklı kontrast ve ortalı */
+.operations-card-text {
+    flex: 1;
+}
+.operations-card-text.text-center .card-title,
+.operations-card-text.text-center p {
+    text-align: center;
+}
+.operations-card-text .card-title {
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+}
+.operations-card.bg-success .operations-card-text .card-title,
+.operations-card.bg-danger .operations-card-text .card-title {
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+.operations-card.bg-success .operations-card-text p,
+.operations-card.bg-danger .operations-card-text p {
+    text-shadow: 0 1px 1px rgba(0,0,0,0.15);
+}
+.operations-card.bg-warning .operations-card-text .card-title {
+    color: #1a1a1a !important;
+}
+.operations-card.bg-warning .operations-card-text p {
+    color: #333 !important;
+}
+
+/* Hareketli tablo / liste – sayfa uzamadan içinde kaydırma */
+.table-scroll-wrap,
+.list-scroll-wrap {
+    max-height: 380px;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.table-scroll-wrap {
+    overflow-x: auto;
+}
+.table-scroll-wrap .table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f8f9fa;
+    box-shadow: 0 1px 0 0 #dee2e6;
+    white-space: nowrap;
+}
+.table-scroll-wrap .table {
+    margin-bottom: 0;
+}
+#reportResult .table {
+    margin-bottom: 0;
+}
+
+/* Dashboard Card İçeriği */
+.card-body .fa-2x {
+    opacity: 0.8;
+}
+
+.card-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.card h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+/* Buton Stilleri */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1.1rem;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    border: none;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #ffc107, #fd7e14);
+    border: none;
+    color: #212529;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #dc3545, #e83e8c);
+    border: none;
+}
+
+/* İşlem Butonları Özel Stilleri */
+.btn-lg > div > small {
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+/* Tablo Stilleri */
+.table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    padding: 1rem 0.75rem;
+}
+
+.table td {
+    padding: 1rem 0.75rem;
+    vertical-align: middle;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(0, 123, 255, 0.02);
+}
+
+/* Form Stilleri */
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 0.5rem 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form-label {
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+/* Modal Stilleri */
+.modal-content {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    border-bottom: 1px solid #e9ecef;
+    padding: 1.5rem;
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    border-top: 1px solid #e9ecef;
+    padding: 1.5rem;
+}
+
+/* Badge Stilleri */
+.badge {
+    border-radius: 6px;
+    font-weight: 500;
+    padding: 0.5rem 0.75rem;
+}
+
+/* List Group Stilleri */
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid #e9ecef;
+    padding: 1rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.list-group-item:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+.list-group-item:last-child {
+    border-bottom: none;
+}
+
+/* Alert Stilleri */
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+/* Input Group Stilleri */
+.input-group .btn {
+    border-radius: 0 8px 8px 0;
+}
+
+.input-group .form-control {
+    border-radius: 8px 0 0 8px;
+}
+
+/* Section Başlıkları */
+section h2 {
+    color: #343a40;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+section p.text-muted {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* ========== Mobil uyumlu responsive tasarım ========== */
+
+/* Dokunmatik cihazlarda hover efektlerini hafiflet (yapışık hover kalmasın) */
+@media (hover: none) {
+    .card:hover,
+    .btn:hover,
+    .navbar-nav .nav-link:hover,
+    .list-group-item:hover {
+        transform: none;
+    }
+    .btn:hover {
+        box-shadow: none;
+    }
+}
+
+/* Tablet ve altı */
+@media (max-width: 991px) {
+    .navbar .container {
+        max-width: 100%;
+    }
+    .navbar-nav .nav-link {
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+    }
+    .navbar-nav .dropdown-menu {
+        border-radius: 0 0 8px 8px;
+    }
+}
+
+/* Mobil (768px altı) */
+@media (max-width: 768px) {
+    body {
+        font-size: 15px;
+    }
+    .navbar-brand {
+        font-size: 1rem;
+    }
+    .navbar-brand .fa-warehouse {
+        font-size: 1.1rem;
+    }
+    section.container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    section h2 {
+        font-size: 1.35rem;
+    }
+    section p.text-muted {
+        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
+    }
+    .card-header {
+        padding: 0.875rem 1rem;
+        font-size: 0.95rem;
+    }
+    .card-body {
+        padding: 1rem;
+    }
+    .card h3 {
+        font-size: 1.5rem;
+    }
+    .card-title {
+        font-size: 0.85rem;
+    }
+    .btn-lg {
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+        min-height: 48px;
+    }
+    .btn {
+        min-height: 44px;
+        padding: 0.5rem 0.75rem;
+    }
+    .table {
+        font-size: 0.875rem;
+    }
+    .table th,
+    .table td {
+        padding: 0.65rem 0.5rem;
+    }
+    .modal-dialog {
+        margin: 0.5rem;
+        max-width: calc(100% - 1rem);
+    }
+    .modal-lg {
+        max-width: calc(100% - 1rem);
+    }
+    .modal-header,
+    .modal-body,
+    .modal-footer {
+        padding: 1rem;
+    }
+    .modal-title {
+        font-size: 1.1rem;
+    }
+    .list-group-item {
+        padding: 0.875rem 1rem;
+    }
+    .form-control,
+    .form-select {
+        padding: 0.625rem 0.75rem;
+        font-size: 16px; /* iOS zoom önleme */
+    }
+    .form-label {
+        font-size: 0.9rem;
+    }
+    .d-flex.gap-2 {
+        flex-wrap: wrap;
+    }
+    .d-flex.gap-2 .btn {
+        flex: 1 1 auto;
+        min-width: 120px;
+    }
+}
+
+/* Küçük mobil (576px altı) */
+@media (max-width: 576px) {
+    .container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+    .navbar-brand {
+        font-size: 0.95rem;
+    }
+    section h2 {
+        font-size: 1.25rem;
+    }
+    .card h3 {
+        font-size: 1.35rem;
+    }
+    .btn-lg > div > small {
+        font-size: 0.8rem;
+    }
+    .table-responsive {
+        font-size: 0.8125rem;
+    }
+    .table th,
+    .table td {
+        white-space: nowrap;
+    }
+    .input-group,
+    .input-group-mobile {
+        flex-wrap: wrap;
+    }
+    .input-group .form-control,
+    .input-group-mobile .form-control {
+        flex: 1 1 100%;
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+    }
+    .input-group .btn,
+    .input-group-mobile .btn {
+        flex: 1 1 calc(50% - 0.25rem);
+        min-width: 0;
+        border-radius: 8px;
+    }
+    .alert {
+        font-size: 0.9rem;
+        padding: 0.75rem 1rem;
+    }
+    .login-container .card-body {
+        padding: 1.5rem 1rem;
+    }
+    .login-container h2 {
+        font-size: 1.25rem;
+    }
+}
+
+/* Çok küçük ekranlar */
+@media (max-width: 380px) {
+    .navbar-brand {
+        font-size: 0.875rem;
+    }
+}
+
+/* Notch / güvenli alan (iPhone X vb.) */
+@supports (padding: max(0px)) {
+    body {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+    .navbar {
+        padding-left: max(0.75rem, env(safe-area-inset-left));
+        padding-right: max(0.75rem, env(safe-area-inset-right));
+    }
+    .fixed-bottom {
+        padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Özel Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Loading State */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Login Sayfası Stilleri */
+.login-container {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.login-container .card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.login-container .form-control {
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+    padding: 0.75rem 1rem;
+}
+
+.login-container .input-group-text {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+}
+
+.login-container .form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.login-container .btn-primary {
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 0.75rem;
+}
+
+.login-container .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+}
+
+/* Kullanıcı Yönetimi Stilleri */
+#usersTableBody tr {
+    transition: all 0.3s ease;
+}
+
+#usersTableBody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+}
+
+.user-role-badge {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+}
+
+.role-admin {
+    background-color: #dc3545;
+    color: white;
+}
+
+.role-manager {
+    background-color: #fd7e14;
+    color: white;
+}
+
+.role-operator {
+    background-color: #007bff;
+    color: white;
+}
+
+.role-viewer {
+    background-color: #6c757d;
+    color: white;
+}
+
+.user-status-active {
+    color: #28a745;
+    font-weight: 500;
+}
+
+.user-status-inactive {
+    color: #dc3545;
+    font-weight: 500;
+}
+
+/* Kullanıcı Dropdown Menüsü */
+.dropdown-menu {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-item {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    margin: 0.25rem;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* Kullanıcı Profili */
+.user-profile-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 15px;
+}
+
+.user-info-item {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.user-info-item:last-child {
+    border-bottom: none;
+}
+
+.user-info-label {
+    font-weight: 500;
+    opacity: 0.9;
+    margin-bottom: 0.25rem;
+}
+
+.user-info-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Animasyonlar */
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-container .card {
+    animation: slideInUp 0.6s ease-out;
+}
+
+/* Success/Error States */
+.is-valid {
+    border-color: #28a745 !important;
+}
+
+.is-invalid {
+    border-color: #dc3545 !important;
+}
+
+/* Sipariş tablosu: tekrar okutulan barkod satırı yanıp sönme */
+.transfer-row-blink {
+    animation: transferBlinkBg 0.8s ease-in-out infinite;
+}
+.transfer-row-blink .transfer-product-name {
+    animation: transferBlinkText 0.8s ease-in-out infinite;
+}
+.transfer-product-cell {
+    cursor: pointer;
+    border-radius: 4px;
+}
+.transfer-row-blink .transfer-product-cell {
+    box-shadow: 0 0 0 2px rgba(255, 193, 7, 0.6);
+}
+.transfer-blink-hint {
+    display: block;
+    font-size: 0.75rem;
+    color: #03043d;
+    margin-top: 2px;
+}
+/* Mobil: adet hücresi - label ile tüm alan tıklanabilir, klavye açılsın */
+.transfer-qty-cell {
+    min-height: 48px;
+    padding: 6px 4px;
+    touch-action: manipulation;
+    vertical-align: middle;
+}
+.transfer-qty-label {
+    display: block;
+    min-height: 44px;
+    margin: 0;
+    cursor: text;
+    touch-action: manipulation;
+}
+.transfer-qty-cell .transfer-line-qty {
+    min-height: 44px;
+    width: 100%;
+    max-width: 120px;
+    font-size: 16px; /* iOS zoom önleme */
+    touch-action: manipulation;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-user-select: text;
+    user-select: text;
+}
+/* İşlem modalı tablosunda miktar alanının mobilde kesin tıklanabilir olması */
+#operationModal .table-responsive {
+    touch-action: manipulation;
+}
+#operationModal .transfer-qty-cell input {
+    pointer-events: auto;
+}
+/* Yanıp sönen satırda belirgin Düzelt butonu (mobilde kolay tıklanır) */
+.transfer-duzelt-btn {
+    margin-top: 6px;
+    min-height: 36px;
+    padding: 6px 12px;
+    touch-action: manipulation;
+    font-weight: 600;
+}
+@keyframes transferBlinkBg {
+    0%, 100% { background-color: rgba(255, 193, 7, 0.15); }
+    50% { background-color: rgba(255, 193, 7, 0.4); }
+}
+@keyframes transferBlinkText {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Sipariş Hızlı Görüntüle – PDF tarzı belge görünümü */
+.order-modal-pdf-view {
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 1.5rem 2rem;
+    max-width: 640px;
+    margin: 0 auto;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.order-modal-pdf-view .row.mb-3 {
+    margin-bottom: 1rem;
+}
+.order-modal-pdf-view .form-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #666;
+    margin-bottom: 0.25rem;
+}
+.order-modal-pdf-view .form-control,
+.order-modal-pdf-view .form-select {
+    background: #fff;
+    border: 1px solid #ddd;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.6rem;
+}
+.order-modal-pdf-view #orderModalTableWrap {
+    margin-top: 1.25rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+}
+.order-modal-pdf-view #orderLinesTable {
+    margin-bottom: 0;
+}
+.order-modal-pdf-view #orderLinesTable thead th {
+    background: #f5f5f5;
+    border-color: #e0e0e0;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #444;
+    padding: 0.6rem 0.75rem;
+}
+.order-modal-pdf-view #orderLinesTable tbody td {
+    border-color: #eee;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+}
+.order-modal-pdf-view .order-pdf-cell {
+    color: #222;
+}
+.order-modal-pdf-view .order-pdf-qty {
+    text-align: right;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Kritik Stok Yanıp Sönme Animasyonu */
+.critical-stock-alert {
+    animation: criticalBlink 1.5s infinite;
+    border: 2px solid #dc3545 !important;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+@keyframes criticalBlink {
+    0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); border-color: #dc3545; }
+    50% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); border-color: #ffc107; }
+    100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); border-color: #dc3545; }
+}
+
+/* Tablo satırları için daha hafif versiyon */
+.critical-stock-row {
+    animation: criticalRowBlink 2s infinite;
+    background-color: rgba(220, 53, 69, 0.05) !important;
+}
+
+@keyframes criticalRowBlink {
+    0% { outline: 2px solid transparent; }
+    50% { outline: 2px solid #dc3545; outline-offset: -2px; }
+    100% { outline: 2px solid transparent; }
+}
+
+/* Shake Animation for Errors */
+@keyframes shakeX {
+    from, to { transform: translate3d(0, 0, 0); }
+    10%, 30%, 50%, 70%, 90% { transform: translate3d(-5px, 0, 0); }
+    20%, 40%, 60%, 80% { transform: translate3d(5px, 0, 0); }
+}
+.animate__shakeX {
+    animation: shakeX 0.5s;
+}
+
+/* ========== BİLDİRİM BADGE YANIP SÖNME EFEKTI ========== */
+/* Badge yanıp sönme (pulse) animasyonu */
+@keyframes notificationPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.8);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(220, 53, 69, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+        transform: scale(1);
+    }
+}
+
+/* Bildirim badge'i aktif/yanıyor */
+#notificationBadge.notification-active {
+    animation: notificationPulse 2s infinite;
+}
+
+/* Bildirim ikonu yanıp sönme (bell icon) */
+@keyframes bellRing {
+    0%, 100% {
+        transform: rotate(0);
+    }
+    10%, 20% {
+        transform: rotate(-10deg);
+    }
+    30%, 50%, 70%, 90% {
+        transform: rotate(10deg);
+    }
+    40%, 60%, 80% {
+        transform: rotate(-10deg);
+    }
+}
+
+#navNotificationsItem .fa-bell.notification-ringing {
+    animation: bellRing 0.5s ease-in-out 1;
+    transform-origin: top center;
+}
+
+/* Alternatif: Hafif pulsing sadece badge'de */
+@keyframes badgePulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+#notificationBadge.badge-pulsing {
+    animation: badgePulse 1s ease-in-out infinite;
+}
+
+/* Badge'in temel stilleri */
+#notificationBadge {
+    font-weight: 700;
+    font-size: 0.65rem;
+    padding: 0.35em 0.55em !important;
+    min-width: 22px;
+    height: 22px;
+    line-height: 1.5;
+}
+
+/* Notification icon parent için */
+#navNotificationsItem .nav-link {
+    position: relative;
+}
